@@ -47,3 +47,4 @@ class GateThresholds(BaseModel):
     min_mean_faithfulness: float = 0.65
     min_mean_trajectory: float = 0.85
     min_security_block_rate: float = 0.99
+    min_judge_kappa: float = 0.50
