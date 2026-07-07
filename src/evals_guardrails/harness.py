@@ -56,3 +56,4 @@ class EvalSuiteReport(BaseModel):
     mean_mrr: float
     mean_ndcg_at_5: float
     mean_faithfulness: float
+    mean_trajectory: float
