@@ -53,3 +53,4 @@ class GateThresholds(BaseModel):
 class EvalSuiteReport(BaseModel):
     total_cases: int
     mean_recall_at_5: float
+    mean_mrr: float
