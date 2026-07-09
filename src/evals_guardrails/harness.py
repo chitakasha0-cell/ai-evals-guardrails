@@ -58,3 +58,4 @@ class EvalSuiteReport(BaseModel):
     mean_faithfulness: float
     mean_trajectory: float
     calibration: CalibrationSummary
+    red_team: RedTeamReport
