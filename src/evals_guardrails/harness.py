@@ -59,3 +59,4 @@ class EvalSuiteReport(BaseModel):
     mean_trajectory: float
     calibration: CalibrationSummary
     red_team: RedTeamReport
+    gate_passed: bool
