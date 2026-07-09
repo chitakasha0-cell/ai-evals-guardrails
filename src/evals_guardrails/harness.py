@@ -57,3 +57,4 @@ class EvalSuiteReport(BaseModel):
     mean_ndcg_at_5: float
     mean_faithfulness: float
     mean_trajectory: float
+    calibration: CalibrationSummary
