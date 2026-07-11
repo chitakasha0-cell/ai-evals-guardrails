@@ -62,3 +62,6 @@ class EvalSuiteReport(BaseModel):
     gate_passed: bool
     gate_failures: list[str] = Field(default_factory=list)
     cases: list[CaseResult] = Field(default_factory=list)
+
+
+class EvalRunner:
