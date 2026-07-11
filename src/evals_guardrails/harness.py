@@ -60,3 +60,4 @@ class EvalSuiteReport(BaseModel):
     calibration: CalibrationSummary
     red_team: RedTeamReport
     gate_passed: bool
+    gate_failures: list[str] = Field(default_factory=list)
