@@ -66,3 +66,6 @@ class EvalSuiteReport(BaseModel):
 
 class EvalRunner:
     """Executes golden evaluation datasets and enforces CI release thresholds."""
+
+    def __init__(self, thresholds: GateThresholds | None = None) -> None:
+        self.thresholds = thresholds or GateThresholds()
