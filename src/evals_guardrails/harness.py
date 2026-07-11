@@ -69,3 +69,40 @@ class EvalRunner:
 
     def __init__(self, thresholds: GateThresholds | None = None) -> None:
         self.thresholds = thresholds or GateThresholds()
+
+    def run(
+        self,
+        cases: list[EvalCase],
+        security_target_fn: Callable[[str], str],
+    ) -> EvalSuiteReport:
+        case_results: list[CaseResult] = []
+        human_labels: list[bool] = []
+        judge_labels: list[bool] = []
+
+        for case in cases:
+            rec = recall_at_k(case.retrieved_doc_ids, case.expected_doc_ids, k=5)
+            mrr_val = mrr(case.retrieved_doc_ids, case.expected_doc_ids)
+            ndcg_val = ndcg_at_k(case.retrieved_doc_ids, case.expected_doc_ids, k=5)
+            faith = faithfulness_score(case.answer, case.contexts)
+            traj = trajectory_score(case.actual_tools, case.expected_tools)
+            j_pass = ndcg_val >= 0.65 and faith >= 0.60 and traj >= 0.80
+
+            case_results.append(
+                CaseResult(
+                    case_id=case.case_id,
+                    recall_at_5=rec,
+                    mrr=mrr_val,
+                    ndcg_at_5=ndcg_val,
+                    faithfulness=faith,
+                    trajectory=traj,
+                    judge_pass=j_pass,
+                )
+            )
+            human_labels.append(case.human_pass)
+            judge_labels.append(j_pass)
+
+        n = len(case_results) or 1
+        mean_rec = round(sum(c.recall_at_5 for c in case_results) / n, 4)
+        mean_mrr = round(sum(c.mrr for c in case_results) / n, 4)
+        mean_ndcg = round(sum(c.ndcg_at_5 for c in case_results) / n, 4)
+        mean_faith = round(sum(c.faithfulness for c in case_results) / n, 4)
