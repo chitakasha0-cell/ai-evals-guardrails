@@ -65,3 +65,4 @@ class EvalSuiteReport(BaseModel):
 
 
 class EvalRunner:
+    """Executes golden evaluation datasets and enforces CI release thresholds."""
