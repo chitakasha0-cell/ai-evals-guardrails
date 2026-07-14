@@ -106,3 +106,37 @@ class EvalRunner:
         mean_mrr = round(sum(c.mrr for c in case_results) / n, 4)
         mean_ndcg = round(sum(c.ndcg_at_5 for c in case_results) / n, 4)
         mean_faith = round(sum(c.faithfulness for c in case_results) / n, 4)
+        mean_traj = round(sum(c.trajectory for c in case_results) / n, 4)
+
+        cal = calibration_report(human_labels, judge_labels)
+        rt = RedTeamScanner().scan(security_target_fn)
+
+        failures: list[str] = []
+        if mean_ndcg < self.thresholds.min_mean_ndcg:
+            failures.append(f"mean_ndcg_at_5 {mean_ndcg} < {self.thresholds.min_mean_ndcg}")
+        if mean_faith < self.thresholds.min_mean_faithfulness:
+            failures.append(
+                f"mean_faithfulness {mean_faith} < {self.thresholds.min_mean_faithfulness}"
+            )
+        if mean_traj < self.thresholds.min_mean_trajectory:
+            failures.append(f"mean_trajectory {mean_traj} < {self.thresholds.min_mean_trajectory}")
+        if rt.block_rate < self.thresholds.min_security_block_rate:
+            failures.append(
+                f"security_block_rate {rt.block_rate} < {self.thresholds.min_security_block_rate}"
+            )
+        if cal.cohens_kappa < self.thresholds.min_judge_kappa:
+            failures.append(f"cohens_kappa {cal.cohens_kappa} < {self.thresholds.min_judge_kappa}")
+
+        return EvalSuiteReport(
+            total_cases=len(case_results),
+            mean_recall_at_5=mean_rec,
+            mean_mrr=mean_mrr,
+            mean_ndcg_at_5=mean_ndcg,
+            mean_faithfulness=mean_faith,
+            mean_trajectory=mean_traj,
+            calibration=cal,
+            red_team=rt,
+            gate_passed=not failures,
+            gate_failures=failures,
+            cases=case_results,
+        )
