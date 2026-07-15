@@ -32,3 +32,16 @@ def mrr(retrieved: list[str], expected: list[str]) -> float:
         if item in exp_set:
             return round(1.0 / rank, 4)
     return 0.0
+
+
+def ndcg_at_k(retrieved: list[str], expected: list[str], k: int = 5) -> float:
+    if not expected:
+        return 1.0
+    exp_set = set(expected)
+    dcg = 0.0
+    for idx, item in enumerate(retrieved[:k], start=1):
+        if item in exp_set:
+            dcg += 1.0 / math.log2(idx + 1)
+    ideal_hits = min(len(expected), k)
+    idcg = sum(1.0 / math.log2(idx + 1) for idx in range(1, ideal_hits + 1))
+    return round(dcg / idcg, 4) if idcg > 0 else 0.0
