@@ -24,3 +24,11 @@ def precision_at_k(retrieved: list[str], expected: list[str], k: int = 5) -> flo
     exp_set = set(expected)
     hits = sum(1 for item in top if item in exp_set)
     return round(hits / len(top), 4)
+
+
+def mrr(retrieved: list[str], expected: list[str]) -> float:
+    exp_set = set(expected)
+    for rank, item in enumerate(retrieved, start=1):
+        if item in exp_set:
+            return round(1.0 / rank, 4)
+    return 0.0
