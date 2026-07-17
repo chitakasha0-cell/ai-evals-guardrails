@@ -53,3 +53,9 @@ def faithfulness_score(answer: str, contexts: list[str]) -> float:
     if not ans_tokens:
         return 0.0
     ctx_tokens: set[str] = set()
+    for ctx in contexts:
+        ctx_tokens.update(tokenize(ctx))
+    if not ctx_tokens:
+        return 0.0
+    grounded = sum(1 for tok in ans_tokens if tok in ctx_tokens)
+    return round(grounded / len(ans_tokens), 4)
