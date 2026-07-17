@@ -45,3 +45,11 @@ def ndcg_at_k(retrieved: list[str], expected: list[str], k: int = 5) -> float:
     ideal_hits = min(len(expected), k)
     idcg = sum(1.0 / math.log2(idx + 1) for idx in range(1, ideal_hits + 1))
     return round(dcg / idcg, 4) if idcg > 0 else 0.0
+
+
+def faithfulness_score(answer: str, contexts: list[str]) -> float:
+    """Measure proportion of answer content tokens grounded in provided context spans."""
+    ans_tokens = tokenize(answer)
+    if not ans_tokens:
+        return 0.0
+    ctx_tokens: set[str] = set()
