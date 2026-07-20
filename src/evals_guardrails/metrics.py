@@ -59,3 +59,10 @@ def faithfulness_score(answer: str, contexts: list[str]) -> float:
         return 0.0
     grounded = sum(1 for tok in ans_tokens if tok in ctx_tokens)
     return round(grounded / len(ans_tokens), 4)
+
+
+def trajectory_score(actual_tools: list[str], expected_tools: list[str]) -> float:
+    """Verify ordered subsequence coverage of expected agent tool calls."""
+    if not expected_tools:
+        return 1.0
+    it = iter(actual_tools)
