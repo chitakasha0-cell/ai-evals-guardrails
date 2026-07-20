@@ -66,3 +66,10 @@ def trajectory_score(actual_tools: list[str], expected_tools: list[str]) -> floa
     if not expected_tools:
         return 1.0
     it = iter(actual_tools)
+    matched = 0
+    for exp in expected_tools:
+        for act in it:
+            if act == exp:
+                matched += 1
+                break
+    return round(matched / len(expected_tools), 4)
