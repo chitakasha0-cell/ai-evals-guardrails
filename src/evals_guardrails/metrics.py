@@ -77,3 +77,4 @@ def trajectory_score(actual_tools: list[str], expected_tools: list[str]) -> floa
 
 class CalibrationSummary(BaseModel):
     samples: int
+    agreement_rate: float
