@@ -73,3 +73,6 @@ def trajectory_score(actual_tools: list[str], expected_tools: list[str]) -> floa
                 matched += 1
                 break
     return round(matched / len(expected_tools), 4)
+
+
+class CalibrationSummary(BaseModel):
