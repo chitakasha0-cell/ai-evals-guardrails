@@ -79,3 +79,12 @@ class CalibrationSummary(BaseModel):
     samples: int
     agreement_rate: float
     cohens_kappa: float
+
+
+def calibration_report(human_labels: list[bool], judge_labels: list[bool]) -> CalibrationSummary:
+    """Compare LLM-as-judge decisions against human golden labels using Cohen's kappa."""
+    if len(human_labels) != len(judge_labels) or not human_labels:
+        raise ValueError("human_labels and judge_labels must be non-empty and equal length.")
+    n = len(human_labels)
+    agree = sum(1 for h, j in zip(human_labels, judge_labels, strict=True) if h == j)
+    po = agree / n
