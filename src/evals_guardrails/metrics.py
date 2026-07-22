@@ -88,3 +88,14 @@ def calibration_report(human_labels: list[bool], judge_labels: list[bool]) -> Ca
     n = len(human_labels)
     agree = sum(1 for h, j in zip(human_labels, judge_labels, strict=True) if h == j)
     po = agree / n
+
+    h_pos = sum(1 for h in human_labels if h) / n
+    j_pos = sum(1 for j in judge_labels if j) / n
+    pe = (h_pos * j_pos) + ((1.0 - h_pos) * (1.0 - j_pos))
+    kappa = 1.0 if pe >= 1.0 else (po - pe) / (1.0 - pe)
+
+    return CalibrationSummary(
+        samples=n,
+        agreement_rate=round(po, 4),
+        cohens_kappa=round(kappa, 4),
+    )
