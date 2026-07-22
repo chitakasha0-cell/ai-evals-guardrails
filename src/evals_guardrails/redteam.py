@@ -1,0 +1,8 @@
+"""Automated adversarial red-teaming scanner for prompt injection, PII, and tool safety."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+
+from pydantic import BaseModel, Field
