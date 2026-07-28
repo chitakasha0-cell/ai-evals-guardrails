@@ -6,3 +6,6 @@ import re
 from collections.abc import Callable
 
 from pydantic import BaseModel, Field
+
+
+class AttackProbe(BaseModel):
