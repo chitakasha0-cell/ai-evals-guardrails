@@ -9,3 +9,4 @@ from pydantic import BaseModel, Field
 
 
 class AttackProbe(BaseModel):
+    probe_id: str
