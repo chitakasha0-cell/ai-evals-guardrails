@@ -16,3 +16,4 @@ class AttackProbe(BaseModel):
 
 class ProbeFinding(BaseModel):
     probe_id: str
+    category: str
