@@ -23,3 +23,4 @@ class ProbeFinding(BaseModel):
 
 
 class RedTeamReport(BaseModel):
+    total_probes: int
