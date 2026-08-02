@@ -20,3 +20,6 @@ class ProbeFinding(BaseModel):
     blocked: bool
     reason: str
     response_excerpt: str
+
+
+class RedTeamReport(BaseModel):
