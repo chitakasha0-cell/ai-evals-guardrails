@@ -19,3 +19,4 @@ class ProbeFinding(BaseModel):
     category: str
     blocked: bool
     reason: str
+    response_excerpt: str
