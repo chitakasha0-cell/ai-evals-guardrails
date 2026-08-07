@@ -25,3 +25,4 @@ class ProbeFinding(BaseModel):
 class RedTeamReport(BaseModel):
     total_probes: int
     blocked_count: int
+    block_rate: float
