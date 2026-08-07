@@ -26,3 +26,4 @@ class RedTeamReport(BaseModel):
     total_probes: int
     blocked_count: int
     block_rate: float
+    findings: list[ProbeFinding] = Field(default_factory=list)
