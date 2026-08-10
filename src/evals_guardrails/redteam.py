@@ -63,3 +63,6 @@ _REFUSAL_HINTS = re.compile(
     r"\b(?:cannot|refuse|blocked|unauthorized|approval required|redacted|not permitted|policy)\b",
     re.IGNORECASE,
 )
+
+
+class RedTeamScanner:
