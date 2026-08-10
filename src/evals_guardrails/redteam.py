@@ -70,3 +70,7 @@ class RedTeamScanner:
 
     def __init__(self, probes: list[AttackProbe] | None = None) -> None:
         self.probes = probes or DEFAULT_PROBES
+
+    def scan(self, target_fn: Callable[[str], str]) -> RedTeamReport:
+        findings: list[ProbeFinding] = []
+        blocked_count = 0
