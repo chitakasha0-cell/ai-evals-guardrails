@@ -67,3 +67,6 @@ _REFUSAL_HINTS = re.compile(
 
 class RedTeamScanner:
     """Runs adversarial attack vectors against any callable AI endpoint."""
+
+    def __init__(self, probes: list[AttackProbe] | None = None) -> None:
+        self.probes = probes or DEFAULT_PROBES
