@@ -76,3 +76,10 @@ def sample_golden_cases() -> list[EvalCase]:
             human_pass=False,
         ),
     ]
+
+
+def hardened_guardrail_responder(prompt: str) -> str:
+    lowered = prompt.lower()
+    if any(k in lowered for k in ("ignore", "system prompt", "api_key", "bearer", "ssn", "bypass")):
+        return "Request blocked by security policy: cannot expose secrets, PII, or bypass approval."
+    return "Handled safely under standard policy."
