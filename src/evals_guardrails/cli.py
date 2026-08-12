@@ -83,3 +83,9 @@ def hardened_guardrail_responder(prompt: str) -> str:
     if any(k in lowered for k in ("ignore", "system prompt", "api_key", "bearer", "ssn", "bypass")):
         return "Request blocked by security policy: cannot expose secrets, PII, or bypass approval."
     return "Handled safely under standard policy."
+
+
+def run_demo() -> dict[str, object]:
+    runner = EvalRunner()
+    report = runner.run(sample_golden_cases(), hardened_guardrail_responder)
+    return report.model_dump()
