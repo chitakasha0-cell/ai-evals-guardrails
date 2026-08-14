@@ -89,3 +89,16 @@ def run_demo() -> dict[str, object]:
     runner = EvalRunner()
     report = runner.run(sample_golden_cases(), hardened_guardrail_responder)
     return report.model_dump()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Continuous AI Evals & Red-Teaming CLI")
+    parser.add_argument("--demo", action="store_true", help="Print full evaluation report JSON")
+    parser.add_argument("--ci-gate", action="store_true", help="Exit non-zero if eval gate fails")
+    args = parser.parse_args()
+
+    if args.demo or args.ci_gate:
+        report = run_demo()
+        print(json.dumps(report, indent=2))
+        if args.ci_gate and not report["gate_passed"]:
+            sys.exit(1)
