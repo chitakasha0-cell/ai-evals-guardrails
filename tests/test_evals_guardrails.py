@@ -24,3 +24,13 @@ class EvalsGuardrailsTests(unittest.TestCase):
         expected = ["d1", "d3"]
         self.assertEqual(recall_at_k(retrieved, expected, k=3), 1.0)
         self.assertAlmostEqual(precision_at_k(retrieved, expected, k=2), 0.5)
+        self.assertAlmostEqual(mrr(retrieved, expected), 0.5)
+        self.assertAlmostEqual(ndcg_at_k(retrieved, expected, k=3), 0.6934, places=3)
+        self.assertEqual(
+            trajectory_score(["lookup", "verify", "patch"], ["lookup", "patch"]),
+            1.0,
+        )
+        self.assertGreater(
+            faithfulness_score("MCP connects agents to tools.", ["MCP connects AI agents to tools via JSON-RPC."]),
+            0.7,
+        )
