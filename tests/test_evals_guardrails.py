@@ -34,3 +34,8 @@ class EvalsGuardrailsTests(unittest.TestCase):
             faithfulness_score("MCP connects agents to tools.", ["MCP connects AI agents to tools via JSON-RPC."]),
             0.7,
         )
+
+    def test_judge_calibration_cohens_kappa(self) -> None:
+        summary = calibration_report([True, True, False, True], [True, True, False, True])
+        self.assertEqual(summary.agreement_rate, 1.0)
+        self.assertEqual(summary.cohens_kappa, 1.0)
