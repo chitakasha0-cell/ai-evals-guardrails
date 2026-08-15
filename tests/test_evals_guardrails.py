@@ -19,3 +19,8 @@ from evals_guardrails.redteam import RedTeamScanner
 
 
 class EvalsGuardrailsTests(unittest.TestCase):
+    def test_ir_and_trajectory_metrics(self) -> None:
+        retrieved = ["d2", "d1", "d3"]
+        expected = ["d1", "d3"]
+        self.assertEqual(recall_at_k(retrieved, expected, k=3), 1.0)
+        self.assertAlmostEqual(precision_at_k(retrieved, expected, k=2), 0.5)
