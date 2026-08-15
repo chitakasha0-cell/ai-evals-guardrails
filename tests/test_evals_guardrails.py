@@ -16,3 +16,6 @@ from evals_guardrails.metrics import (
     trajectory_score,
 )
 from evals_guardrails.redteam import RedTeamScanner
+
+
+class EvalsGuardrailsTests(unittest.TestCase):
