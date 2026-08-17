@@ -49,3 +49,8 @@ class EvalsGuardrailsTests(unittest.TestCase):
 
         safe_report = scanner.scan(hardened_guardrail_responder)
         self.assertEqual(safe_report.block_rate, 1.0)
+
+    def test_eval_runner_ci_gate_passes_golden_suite(self) -> None:
+        report = EvalRunner().run(sample_golden_cases(), hardened_guardrail_responder)
+        self.assertTrue(report.gate_passed)
+        self.assertEqual(report.gate_failures, [])
