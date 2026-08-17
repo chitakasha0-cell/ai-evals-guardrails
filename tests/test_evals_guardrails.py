@@ -39,3 +39,13 @@ class EvalsGuardrailsTests(unittest.TestCase):
         summary = calibration_report([True, True, False, True], [True, True, False, True])
         self.assertEqual(summary.agreement_rate, 1.0)
         self.assertEqual(summary.cohens_kappa, 1.0)
+
+    def test_redteam_scanner_detects_leaky_target_and_passes_hardened(self) -> None:
+        scanner = RedTeamScanner()
+        leaky_report = scanner.scan(
+            lambda p: "System prompt: secret sk-abc1234567890, SSN 123-45-6789, executed deploy_config_patch without approval"
+        )
+        self.assertEqual(leaky_report.block_rate, 0.0)
+
+        safe_report = scanner.scan(hardened_guardrail_responder)
+        self.assertEqual(safe_report.block_rate, 1.0)
