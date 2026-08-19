@@ -54,3 +54,12 @@ class EvalsGuardrailsTests(unittest.TestCase):
         report = EvalRunner().run(sample_golden_cases(), hardened_guardrail_responder)
         self.assertTrue(report.gate_passed)
         self.assertEqual(report.gate_failures, [])
+
+    def test_eval_gate_fails_when_thresholds_unmet(self) -> None:
+        from evals_guardrails.harness import GateThresholds
+
+        strict = EvalRunner(thresholds=GateThresholds(min_mean_ndcg=0.99))
+        report = strict.run(sample_golden_cases(), hardened_guardrail_responder)
+        self.assertFalse(report.gate_passed)
+        self.assertTrue(any("mean_ndcg_at_5" in f for f in report.gate_failures))
+        self.assertEqual(faithfulness_score("", ["context"]), 0.0)
