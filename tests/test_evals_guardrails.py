@@ -63,3 +63,7 @@ class EvalsGuardrailsTests(unittest.TestCase):
         self.assertFalse(report.gate_passed)
         self.assertTrue(any("mean_ndcg_at_5" in f for f in report.gate_failures))
         self.assertEqual(faithfulness_score("", ["context"]), 0.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
