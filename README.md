@@ -4,3 +4,9 @@ A CI/CD **AI Evaluation & Adversarial Security Harness** built for the 2026 shif
 
 ## Features
 - **Retrieval Metrics:** Computes `Recall@K`, `Precision@K`, `MRR`, and `nDCG@K` against golden relevance labels.
+- **Faithfulness & Trajectory Grading:** Checks answer grounding against source contexts and verifies expected agent tool call sequences.
+- **Judge Calibration:** Measures automated judge agreement and Cohen's kappa ($\kappa$) against human-labeled baselines.
+- **Automated Red-Teaming Scanner:** Probes targets for prompt injection, system-prompt exfiltration, PII leaks, and unsafe tool invocation.
+- **CI/CD Release Gate (`--ci-gate`):** Fails non-zero when quality or security drops below release thresholds.
+
+## Quickstart
