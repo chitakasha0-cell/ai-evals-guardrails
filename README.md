@@ -16,3 +16,9 @@ PYTHONPATH=src python3 -m evals_guardrails.cli --demo
 
 ## Standalone Setup & Verification
 
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+
+# Run unit and integration tests
+make test
