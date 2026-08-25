@@ -10,3 +10,9 @@ A CI/CD **AI Evaluation & Adversarial Security Harness** built for the 2026 shif
 - **CI/CD Release Gate (`--ci-gate`):** Fails non-zero when quality or security drops below release thresholds.
 
 ## Quickstart
+```bash
+PYTHONPATH=src python3 -m evals_guardrails.cli --demo
+```
+
+## Standalone Setup & Verification
+
