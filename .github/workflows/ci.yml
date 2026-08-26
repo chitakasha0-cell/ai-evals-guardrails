@@ -1,0 +1,6 @@
+name: ai-evals-guardrails CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
