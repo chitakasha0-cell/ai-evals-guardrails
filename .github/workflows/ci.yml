@@ -22,3 +22,5 @@ jobs:
         run: pytest -v
       - name: Run CI eval gate
         run: PYTHONPATH=src python -m evals_guardrails.cli --ci-gate
+      - name: Run ruff lint
+        run: ruff check src tests
